@@ -1,0 +1,232 @@
+%------------------------------------------------------------
+% Baljeet Singh Resume
+% Theme: Matches original PDF — Blue Accent #1F497D
+% Fixed: stray |, skills overflow, color bleed, sans-serif font
+%------------------------------------------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+%-------- PACKAGES --------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}                          % ATS fix: maps fi/fl/ffi ligatures to ASCII
+\usepackage[default]{lato}                 % Lato — most popular ATS-safe resume font
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = * }  % ATS fix: prevents fi/fl/ffi ligature glyphs
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+%-------- BLUE ACCENT COLOR --------
+\definecolor{accentblue}{RGB}{31, 73, 125}   % #1F497D — matches PDF
+
+%-------- HYPERLINKS --------
+\hypersetup{
+  colorlinks = true,
+  urlcolor   = accentblue,
+  linkcolor  = accentblue,
+  citecolor  = accentblue,
+  pdftitle   = {Baljeet Singh Resume},
+  pdfauthor  = {Baljeet Singh}
+}
+
+%-------- PAGE SETUP --------
+\geometry{
+  letterpaper,
+  top    = 0.42in,
+  bottom = 0.42in,
+  left   = 0.60in,
+  right  = 0.60in
+}
+\pagestyle{empty}          % ← FIXED: removes the stray | caused by fancyhdr
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000      % ATS fix: prevents mid-word line breaks (e.g. "Opti-mization")
+\exhyphenpenalty=10000    % ATS fix: prevents breaks at explicit hyphens
+
+%-------- SECTION FORMAT --------
+% Bold uppercase heading with blue rule below.
+% FIX: color wrapped in braces so it does NOT bleed into next paragraph.
+\titleformat{\section}
+  {\large\bfseries\color{black}}
+  {}{0em}
+  {\MakeUppercase}
+  [{{\color{accentblue}\titlerule[0.8pt]}}]   % double braces scope the color
+
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+
+%-------- CUSTOM COMMANDS --------
+
+% Experience: Bold Job Title (left) | Date (right), Italic Company below
+\newcommand{\expEntry}[3]{%
+  \vspace{2pt}%
+  \noindent
+  \begin{tabularx}{\textwidth}{@{} X @{} r @{}}
+    \textbf{#1} & \small #2 \\[-1pt]
+    \textit{\small #3} & \\
+  \end{tabularx}%
+  \vspace{-2pt}%
+}
+
+% Project: Bold Name (left) | Blue "Live Demo" (right) | Tech inline after name
+\newcommand{\projectEntry}[4]{%
+  \vspace{3pt}%
+  \noindent
+  \begin{tabularx}{\textwidth}{@{} X @{} r @{}}
+    \textbf{#1} & \href{#3}{\textcolor{accentblue}{\small\textbf{#4}}} \\[0pt]
+    \multicolumn{2}{@{}l@{}}{\footnotesize\textcolor{accentblue}{\textit{#2}}} \\
+  \end{tabularx}%
+  \vspace{-2pt}%
+}
+
+% Education: Bold Degree (left) | Year (right), Italic University below
+\newcommand{\eduEntry}[3]{%
+  \vspace{3pt}%
+  \noindent
+  \begin{tabularx}{\textwidth}{@{} X @{} r @{}}
+    \textbf{#1} & \small #2 \\[-1pt]
+    \textit{\small #3} & \\
+  \end{tabularx}%
+  \vspace{-2pt}%
+}
+
+% Bullet list — tight, small, left-indented
+\newcommand{\blist}{%
+  \begin{itemize}[
+    leftmargin = 0.18in,
+    itemsep    = 0pt,
+    parsep     = 0pt,
+    topsep     = 1pt,
+    partopsep  = 0pt
+  ]%
+}
+\newcommand{\blistend}{\end{itemize}\vspace{0pt}}
+\newcommand{\bitem}[1]{\item\small #1}
+
+%============================================================
+%                       DOCUMENT
+%============================================================
+\begin{document}
+
+%-------- HEADER --------
+\begin{center}
+  {\fontsize{20pt}{24pt}\selectfont\bfseries\color{black} BALJEET SINGH}\\[3pt]
+  {\large\bfseries\color{accentblue} Senior Software Engineer \textbar\ Full Stack Developer}\\[3pt]
+  \small\color{black}
+  Phone:~\textcolor{accentblue}{\textbf{+91 86850 07017}}
+  ~\textbar~
+  Email:~\href{mailto:baljeetgunghas5@gmail.com}{\textcolor{accentblue}{\textbf{baljeetgunghas5@gmail.com}}}
+  ~\textbar~
+  LinkedIn:~\href{https://in.linkedin.com/in/baljeet-gunghas-b6698421b}{\textcolor{accentblue}{\textbf{linkedin.com/in/baljeet-gunghas}}}\\[1pt]
+  GitHub:~\href{https://github.com/BaljeetGunghas}{\textcolor{accentblue}{\textbf{github.com/BaljeetGunghas}}}
+  ~\textbar~
+  Portfolio:~\href{https://baljeetgunghasportfolio.netlify.app}{\textcolor{accentblue}{\textbf{baljeetgunghasportfolio.netlify.app}}}
+\end{center}
+
+\vspace{1pt}
+
+%-------- PROFESSIONAL SUMMARY --------
+\section{Professional Summary}
+
+% FIX: explicit \color{black} prevents blue bleed from section rule
+{\small\color{black}
+Senior Software Engineer with 4+ years of experience building high-performance full-stack web
+applications using \textbf{React.js, Next.js, Node.js, Express.js, TypeScript, MongoDB, and SQL}.
+Expertise in scalable REST API architecture, RBAC authentication, real-time systems, and
+Generative AI integration using \textbf{Google GenAI and Chatflow APIs}. Fluent in Hindi and English.
+}
+
+%-------- TECHNICAL SKILLS --------
+\section{Technical Skills}
+
+% FIX: tabularx with X column — no overflow, content stays left-aligned
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries\small}p{1.65in} @{\hspace{4pt}} >{\small}X @{}}
+  Languages:        & JavaScript (ES6+), TypeScript, HTML5, CSS3, SQL \\
+  Frontend:         & React.js, Next.js, Redux Toolkit, Tailwind CSS, Bootstrap, SCSS, Responsive Web Design \\
+  Backend:          & Node.js, Express.js, RESTful APIs, Microservices, Authentication, RBAC, WebSockets \\
+  Databases:        & MongoDB, MySQL, RethinkDB \\
+  AI \& LLM:        & Google Generative AI (GenAI), Chatflow API, TTS API, Anam AI Avatars, Chatbots, Skill Assessment Systems \\
+  Tools \& DevOps:  & Git, GitHub, Postman, Figma, VS Code, CI/CD, Netlify, Vercel \\
+  Core Engineering: & API Integration, WebSockets, Performance Optimization, Payment Gateway, \mbox{SEO Optimization} \\
+\end{tabularx}
+\renewcommand{\arraystretch}{1.0}   % RESET — prevents bleed into expEntry/eduEntry tables
+
+%-------- PROFESSIONAL EXPERIENCE --------
+\section{Professional Experience}
+
+%-- NIIT --%
+\expEntry{Senior Software Engineer II}{Jun 2025 -- Present}{NIIT}
+\blist
+  \bitem{Architect full-stack applications supporting \textbf{10K+ concurrent users} using React.js,
+         Next.js, Node.js, Express.js, TypeScript, and MongoDB; collaborate with \textbf{30+ engineers}.}
+  \bitem{Build RESTful APIs, backend microservices, reusable UI component libraries, and secure
+         RBAC workflows with multi-tenant authentication across a large-scale LMS platform.}
+  \bitem{Integrate Google GenAI and Chatflow API to deliver AI response pipeline across \textbf{20+ modules};
+         build intelligent chatbots, AI assistants, and skill assessment tools.}
+\blistend
+
+%-- Royal Matrimonial --%
+\expEntry{Full Stack Engineer}{Feb 2023 -- Mar 2025}{Royal Matrimonial}
+\blist
+  \bitem{Engineered multi-criteria search, advanced filtering, partner recommendations, and
+         automated matchmaking workflows for a high-traffic matrimonial platform.}
+  \bitem{Integrated real-time messaging via WebSockets, push notifications, and granular privacy
+         controls restricting sensitive profile data based on mutual connection status.}
+  \bitem{Implemented Razorpay payment gateway for subscription monetization and optimized
+         database queries and SSR load times by 35\%.}
+\blistend
+
+%-- GoMechanic --%
+\expEntry{Frontend Engineer}{Oct 2022 -- Feb 2023}{GoMechanic}
+\blist
+  \bitem{Designed and developed 20+ responsive, pixel-perfect web pages using React.js, Next.js,
+         TypeScript, Tailwind CSS, and SCSS based on Figma prototypes.}
+  \bitem{Built reusable UI component library; improved web vitals, cross-browser compatibility,
+         and page speed optimization across desktop and mobile devices.}
+\blistend
+
+
+%-------- SELECTED PROJECTS --------
+\section{Selected Projects}
+
+\projectEntry
+  {Velvet Haven -- Full-Stack Room Booking Web Application}
+  {React.js, Next.js, TypeScript, Tailwind CSS, Node.js, Express.js, MongoDB}
+  {https://velvet-haven.netlify.app/}
+  {Live Demo}
+\blist
+  \bitem{Built end-to-end room booking platform with geolocation-based search, dynamic filtering,
+         real-time availability, and Razorpay payment gateway integration.}
+  \bitem{Implemented automated confirmation emails, customer review system, and SSR for
+         SEO-optimized page loads across mobile and desktop.}
+\blistend
+
+\projectEntry
+  {Royal Matrimonial -- Matrimonial \& Matchmaking Platform}
+  {React.js, Next.js, TypeScript, Node.js, Express.js, SQL, WebSockets, Razorpay}
+  {https://royalmatrimonial.com/}
+  {Live Demo}
+\blist
+  \bitem{Architected a matrimonial platform scaling to \textbf{5--10K+ active users}; designed
+         WebSocket messaging, RBAC privacy controls, and subscription-based payment flow.}
+  \bitem{Achieved \textbf{35\% faster} database queries and SSR via strategic indexing;
+         built SEO-friendly server-side rendering for high search engine visibility.}
+\blistend
+
+%-------- EDUCATION --------
+\section{Education}
+
+\vspace{2pt}
+\begin{tabularx}{\textwidth}{@{} X @{} r @{}}
+  \small\textbf{Bachelor of Science (B.Sc.) in Computer Science} & \small\textit{Kurukshetra University, Haryana} \\[1pt]
+  \small\textbf{DCS+ Computer Diploma} & \small\textit{HARTRON} \\
+\end{tabularx}
+
+\end{document}
