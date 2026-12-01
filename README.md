@@ -60,6 +60,26 @@
 
 ---
 
+### 🏗️ PROJECT BLUEPRINTS & IDEAS
+
+| File | Purpose | Open With |
+|------|---------|-----------|
+| [PROJECT_IDEAS_GUIDE.md](PROJECT_IDEAS_GUIDE.md) | 6 portfolio project ideas with full tech stack + free resources | Any markdown viewer |
+| [InterviewMentorAI-Blueprint.html](InterviewMentorAI-Blueprint.html) | 🌟 **Project #6 full blueprint** — UI, API, DB schema, user flow, AI pipeline, requirements | **Open in browser** |
+
+> 💡 **How to open the blueprint:**  
+> Double-click `InterviewMentorAI-Blueprint.html` → opens in your default browser.  
+> Or right-click → Open with → Chrome / Edge.
+
+#### 📐 InterviewMentor AI — Blueprint Covers:
+- **8 tabs:** Overview · User Flow · Pages (9) · Frontend · Backend/API (18 endpoints) · Database (5 collections) · AI Pipeline · Requirements
+- **Project name:** `InterviewMentor AI`
+- **Theme:** Dark navy `#0F172A` + Purple accent `#7C3AED`
+- **Stack:** Next.js 14 · Node.js · MongoDB · Gemini API · Anam.ai · TTS API · Razorpay
+- **Build time:** 5–6 weeks · Difficulty: ⭐⭐⭐⭐⭐
+
+---
+
 ## ⚡ QUICK ACTION PLAN
 
 ### This Week (5-7 hours total):
@@ -388,6 +408,8 @@ The only thing left is execution.
 | Review portfolio | [PORTFOLIO_REVIEW_CHECKLIST.md](PORTFOLIO_REVIEW_CHECKLIST.md) | 30 min |
 | Plan job search | [JOB_SEARCH_STRATEGY.md](JOB_SEARCH_STRATEGY.md) | 1-2 hours |
 | Improve GitHub | [GITHUB_PROFILE_ENHANCEMENT.md](GITHUB_PROFILE_ENHANCEMENT.md) | 1-2 hours |
+| Browse 6 project ideas | [PROJECT_IDEAS_GUIDE.md](PROJECT_IDEAS_GUIDE.md) | 15 min |
+| 🌟 Open Project #6 blueprint | [InterviewMentorAI-Blueprint.html](InterviewMentorAI-Blueprint.html) | Open in browser |
 
 ---
 
