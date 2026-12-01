@@ -65,11 +65,9 @@
 | File | Purpose | Open With |
 |------|---------|-----------|
 | [PROJECT_IDEAS_GUIDE.md](PROJECT_IDEAS_GUIDE.md) | 6 portfolio project ideas with full tech stack + free resources | Any markdown viewer |
-| [InterviewMentorAI-Blueprint.html](InterviewMentorAI-Blueprint.html) | 🌟 **Project #6 full blueprint** — UI, API, DB schema, user flow, AI pipeline, requirements | **Open in browser** |
+| [🌟 Open InterviewMentor AI Blueprint](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Review-/blob/master/InterviewMentorAI-Blueprint.html) | **Project #6 full blueprint** — UI, API, DB schema, user flow, AI pipeline, requirements | **Opens directly in browser ↗** |
 
-> 💡 **How to open the blueprint:**  
-> Double-click `InterviewMentorAI-Blueprint.html` → opens in your default browser.  
-> Or right-click → Open with → Chrome / Edge.
+> 💡 **Click the link above** → opens the full interactive blueprint in your browser directly from GitHub.
 
 #### 📐 InterviewMentor AI — Blueprint Covers:
 - **8 tabs:** Overview · User Flow · Pages (9) · Frontend · Backend/API (18 endpoints) · Database (5 collections) · AI Pipeline · Requirements
@@ -409,7 +407,7 @@ The only thing left is execution.
 | Plan job search | [JOB_SEARCH_STRATEGY.md](JOB_SEARCH_STRATEGY.md) | 1-2 hours |
 | Improve GitHub | [GITHUB_PROFILE_ENHANCEMENT.md](GITHUB_PROFILE_ENHANCEMENT.md) | 1-2 hours |
 | Browse 6 project ideas | [PROJECT_IDEAS_GUIDE.md](PROJECT_IDEAS_GUIDE.md) | 15 min |
-| 🌟 Open Project #6 blueprint | [InterviewMentorAI-Blueprint.html](InterviewMentorAI-Blueprint.html) | Open in browser |
+| 🌟 Open Project #6 blueprint | [InterviewMentorAI-Blueprint.html](https://htmlpreview.github.io/?https://github.com/BaljeetGunghas/Review-/blob/master/InterviewMentorAI-Blueprint.html) | Opens in browser ↗ |
 
 ---
 
